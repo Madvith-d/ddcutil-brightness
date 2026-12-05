@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DDC Brightness Tray
+Comment=Control external monitor brightness via ddcutil
+Exec=ddc-brightness-tray
+Icon=display-brightness-symbolic
+Categories=Utility;
+Terminal=false
+X-GNOME-Autostart-enabled=true
