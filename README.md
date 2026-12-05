@@ -63,6 +63,32 @@ mkdir -p ~/.config/autostart
 cp ddc-brightness-tray.desktop ~/.config/autostart/
 ```
 
+## AppImage
+
+Prebuilt AppImages are attached to every [release](https://github.com/Madvith-d/ddcutil-brightness/releases). Download and run:
+
+```bash
+chmod +x ddc-brightness-tray-*.AppImage
+./ddc-brightness-tray-*.AppImage
+```
+
+The AppImage bundles GTK and AppIndicator libraries, but `ddcutil` must still be
+installed on the host (it needs access to `/dev/i2c-*`, see above).
+
+To build an AppImage locally with [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy):
+
+```bash
+make
+make install DESTDIR=AppDir
+./linuxdeploy-x86_64.AppImage --appdir AppDir \
+  --desktop-file ddc-brightness-tray.desktop \
+  --icon-file appimage/ddc-brightness-tray.png \
+  --icon-filename ddc-brightness-tray --output appimage
+```
+
+Releases are built automatically by the `AppImage Release` workflow whenever a
+`v*` tag is pushed.
+
 ## Notes
 
 - Scroll events are debounced (150 ms) so fast scrolling results in one
