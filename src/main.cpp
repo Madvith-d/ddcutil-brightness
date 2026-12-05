@@ -26,8 +26,8 @@ static std::string ddcutil_sync(const std::vector<std::string> &args) {
     gchar **argv = g_new0(gchar *, args.size() + 2);
     argv[0] = g_strdup("ddcutil");
     for (size_t i = 0; i < args.size(); i++) argv[i + 1] = g_strdup(args[i].c_str());
-    g_spawn_sync(nullptr, argv, &stdout_buf, nullptr,
-                 G_SPAWN_SEARCH_PATH, nullptr, nullptr, nullptr, nullptr, &err);
+    g_spawn_sync(nullptr, argv, nullptr, (GSpawnFlags)G_SPAWN_SEARCH_PATH,
+                 nullptr, nullptr, &stdout_buf, nullptr, nullptr, &err);
     g_strfreev(argv);
     std::string out = stdout_buf ? stdout_buf : "";
     g_free(stdout_buf);
